@@ -1,0 +1,50 @@
+[
+  {
+    "route": "/",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "cls": "0.084",
+      "tbt": "270 ms",
+      "speedIndex": "1.0 s"
+    }
+  },
+  {
+    "route": "/cctv-camera-solutions",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "cls": "0.012",
+      "tbt": "260 ms",
+      "speedIndex": "0.9 s"
+    }
+  },
+  {
+    "route": "/contact",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 91
+    },
+    "metrics": {
+      "fcp": "0.9 s",
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "70 ms",
+      "speedIndex": "0.9 s"
+    }
+  }
+]

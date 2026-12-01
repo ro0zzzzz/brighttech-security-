@@ -1,0 +1,49 @@
+{
+  "business": "Bright Tech & Security",
+  "phone_whatsapp_imo": "+880 1620-451073",
+  "facebook_page": "https://www.facebook.com/brighttechandsecurity",
+  "location": "গৃদকালিন্দিয়া বাজার, আব্দুর রশিদ সুপার মার্কেট, ফরিদগঞ্জ, চাঁদপুর",
+  "assets": [
+    {
+      "file": "01_Brand/bright-tech-security-logo.png",
+      "description": "Official brand logo supplied by user"
+    },
+    {
+      "file": "02_Product_Images/two-way-talk-camera.png",
+      "description": "Two-Way Talk camera product image supplied by user"
+    },
+    {
+      "file": "02_Product_Images/two-way-talk-4-channel-dvr.webp",
+      "description": "Two-Way Talk 4-channel DVR product image supplied by user"
+    },
+    {
+      "file": "02_Product_Images/wiz-color-audio-camera.png",
+      "description": "WIZ Color Audio camera product image supplied by user"
+    },
+    {
+      "file": "03_Design_References/cctv-package-poster-reference-unv.png",
+      "description": "Older UNV package poster; visual reference only, not the current WIZ product specification"
+    },
+    {
+      "file": "03_Design_References/wiz-color-audio-package-poster-reference.webp",
+      "description": "WIZ Color Audio package poster; visual and package-copy reference"
+    }
+  ],
+  "package_specification_source": "Supplied WIZ Color Audio package poster",
+  "package_specification": [
+    "4 × 2MP WIZ Color Audio Bullet Cameras",
+    "1 × Two-Way Talk camera",
+    "1 × Two-Way Talk 4-Channel DVR",
+    "4 pairs video baluns",
+    "4 box adapters",
+    "30 metres CAT6 cable",
+    "500GB hard disk",
+    "Setup and installation"
+  ],
+  "not_supplied": [
+    "Presenter footage and original voiceover",
+    "Actual installation footage/photos",
+    "Shop/location footage/photos",
+    "Isolated photos of video baluns, adapters, CAT6 cable and hard disk"
+  ]
+}
