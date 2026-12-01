@@ -34,7 +34,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         setLangState(savedLang);
         document.documentElement.lang = savedLang;
       }
-      const savedTheme = localStorage.getItem("bts_theme");
+      localStorage.removeItem("bts_theme");
+      const savedTheme = localStorage.getItem("bts_theme_mode");
       if (savedTheme === "dark" || savedTheme === "light") {
         setThemeState(savedTheme);
         document.documentElement.setAttribute("data-theme", savedTheme);
@@ -64,7 +65,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setThemeState(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("bts_theme", next);
+      localStorage.setItem("bts_theme_mode", next);
     } catch {
       // Ignore
     }
