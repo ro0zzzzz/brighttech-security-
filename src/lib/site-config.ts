@@ -26,7 +26,11 @@ export const siteConfig = {
   taglineBn: "ফরিদগঞ্জ ও চাঁদপুরে নির্ভরযোগ্য সিসিটিভি ও সিকিউরিটি সল্যুশন",
   description:
     "Professional CCTV camera installation, IP camera solutions, DVR & NVR systems, two-way talk cameras, maintenance, and security system consultation in Faridganj, Chandpur, Bangladesh.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://brighttechsecurity.example.com",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://brighttech-security.vercel.app"),
   location: {
     upazila: "Faridganj",
     upazilaBn: "ফরিদগঞ্জ",
