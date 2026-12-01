@@ -105,7 +105,7 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-400">
                       <FacebookIcon className="h-4 w-4" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-semibold text-white">
                         {isBn ? "ফেসবুক পেজ" : "Facebook Page"}
                       </p>
@@ -113,7 +113,7 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                         href={siteConfig.contact.facebookUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-0.5 block text-sky-400 hover:underline"
+                        className="mt-0.5 block break-all text-sky-400 hover:underline"
                       >
                         facebook.com/brighttechandsecurity
                       </a>
@@ -125,7 +125,7 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-400">
                       <YouTubeIcon className="h-4 w-4" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-semibold text-white">
                         {isBn ? "ইউটিউব চ্যানেল" : "YouTube Channel"}
                       </p>
@@ -133,7 +133,7 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                         href={siteConfig.contact.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-0.5 block text-sky-400 hover:underline"
+                        className="mt-0.5 block break-all text-sky-400 hover:underline"
                       >
                         youtube.com/@BRIGHTTECHSECURITY
                       </a>
