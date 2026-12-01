@@ -1,6 +1,5 @@
 "use client";
 
-import { HelpCircle } from "lucide-react";
 import { CTABanner } from "@/components/CTABanner";
 import { usePreferences } from "@/components/PreferencesProvider";
 
@@ -19,10 +18,9 @@ export function FaqClient({ items }: { items: FaqEntry[] }) {
     <>
       <section className="bg-security-grid border-b border-slate-800/80 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-400">
-            <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
             {isBn ? "সাধারণ প্রশ্নোত্তর" : "Frequently Asked Questions"}
-          </span>
+          </p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             {isBn
               ? "সিসিটিভি ও সিকিউরিটি সিস্টেম সম্পর্কে সাধারণ প্রশ্নোত্তর"

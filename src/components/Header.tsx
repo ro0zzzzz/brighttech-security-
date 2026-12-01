@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, Phone, ChevronDown, Sun, Moon, Languages } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Sun, Moon } from "lucide-react";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
@@ -108,15 +108,16 @@ export function Header() {
 
         {/* Controls & Desktop CTAs */}
         <div className="flex items-center gap-2">
-          {/* Language Toggle */}
+          {/* Language Switch */}
           <button
             type="button"
             onClick={toggleLang}
             aria-label={isBn ? "Switch to English" : "বাংলায় দেখুন"}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-500/50 hover:text-white"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900/70 px-2.5 text-xs font-bold tracking-wide text-slate-200 transition hover:border-sky-500/50 hover:text-white"
           >
-            <Languages className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-            <span>{isBn ? "EN" : "বাং"}</span>
+            <span className={!isBn ? "text-sky-400" : "text-slate-400"}>EN</span>
+            <span className="text-slate-600">/</span>
+            <span className={isBn ? "text-sky-400" : "text-slate-400"}>বাং</span>
           </button>
 
           {/* Day / Night Toggle */}

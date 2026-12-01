@@ -25,7 +25,7 @@ const PreferencesContext = createContext<PreferencesContextValue>({
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>("en");
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
     try {
@@ -35,11 +35,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         document.documentElement.lang = savedLang;
       }
       const savedTheme = localStorage.getItem("bts_theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
+      if (savedTheme === "dark" || savedTheme === "light") {
         setThemeState(savedTheme);
         document.documentElement.setAttribute("data-theme", savedTheme);
       } else {
-        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-theme", "light");
       }
     } catch {
       // Ignore storage errors in restricted contexts

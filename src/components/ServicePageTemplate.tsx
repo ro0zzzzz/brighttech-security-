@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, ArrowRight, ShieldCheck, Phone, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import type { ServiceItem } from "@/data/services";
 import { services } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
@@ -63,10 +64,9 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className={service.productImage ? "grid items-center gap-10 lg:grid-cols-12" : ""}>
             <div className={service.productImage ? "lg:col-span-7" : "max-w-3xl"}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-400">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
                 {isBn ? "ফরিদগঞ্জ ও চাঁদপুর সিকিউরিটি সল্যুশন" : "Faridganj & Chandpur Security Solutions"}
-              </span>
+              </p>
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 {isBn ? service.titleBn : service.title}
               </h1>
@@ -81,21 +81,20 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                   rel={siteConfig.contact.whatsappConfigured ? "noopener noreferrer" : undefined}
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   {isBn ? "হোয়াটসঅ্যাপ পরামর্শ" : "WhatsApp Consultation"}
                 </a>
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                  className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
                 >
                   {isBn ? "সাইট ভিজিট অনুরোধ" : "Request Site Assessment"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href={siteConfig.contact.phoneConfigured ? siteConfig.contact.phoneHref : "/contact"}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500"
                 >
-                  <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
                   {isBn ? "কল করুন" : "Call Now"}
                 </a>
               </div>
@@ -139,7 +138,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <ul className="mt-6 space-y-4">
               {activeHighlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-emerald-400" aria-hidden="true" />
                   <span className="text-sm leading-relaxed text-slate-200">{item}</span>
                 </li>
               ))}

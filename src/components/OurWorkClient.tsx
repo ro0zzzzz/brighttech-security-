@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { CTABanner } from "@/components/CTABanner";
 import { usePreferences } from "@/components/PreferencesProvider";
 
@@ -152,10 +152,9 @@ export function OurWorkClient() {
     <>
       <section className="bg-security-grid border-b border-slate-800/80 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-400">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
             {isBn ? "আমাদের প্রজেক্ট ও ডেপ্লয়মেন্ট স্ট্যান্ডার্ড" : "Our Work & Deployment Blueprints"}
-          </span>
+          </p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             {isBn ? "ইনস্টলেশন স্ট্যান্ডার্ড ও প্রজেক্ট স্কোপ" : "Installation Standards & Project Scopes"}
           </h1>

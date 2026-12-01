@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { CTABanner } from "@/components/CTABanner";
 import { usePreferences } from "@/components/PreferencesProvider";
 import { siteConfig } from "@/lib/site-config";
@@ -13,10 +13,9 @@ export function AboutClient() {
     <>
       <section className="bg-security-grid border-b border-slate-800/80 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-400">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
             {isBn ? "ব্রাইট টেক অ্যান্ড সিকিউরিটি সম্পর্কে" : "About Bright Tech & Security"}
-          </span>
+          </p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             {isBn
               ? "ফরিদগঞ্জে স্থানীয় পর্যায়ে নির্ভরযোগ্য সিকিউরিটি প্রযুক্তি"
@@ -74,7 +73,7 @@ export function AboutClient() {
                 ]
             ).map((point) => (
               <div key={point} className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-emerald-400" aria-hidden="true" />
                 <span className="text-sm text-slate-200">{point}</span>
               </div>
             ))}

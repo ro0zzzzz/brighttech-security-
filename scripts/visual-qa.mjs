@@ -197,24 +197,25 @@ try {
     await ctx.close();
   }
 
-  // Interactive Check 4: Language (EN/BN) & Day/Night Mode + Day Mode Axe Check
+  // Interactive Check 4: Language (EN/BN) & Day(default)/Night Mode + Night Mode Axe Check
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
+    const defaultTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     await page.getByRole("button", { name: "বাংলায় দেখুন" }).click();
     const h1Bn = await page.locator("h1").textContent();
-    await page.getByRole("button", { name: "Switch to Day Mode" }).click();
-    const themeAttr = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-    const dayAxe = await new AxeBuilder({ page })
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "home-day-bn.png") });
+    await page.getByRole("button", { name: "Switch to Night Mode" }).click();
+    const nightTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    const nightAxe = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "home-day-bn.png") });
     results.interactiveChecks.langAndDayMode = {
+      defaultTheme,
       switchedToBangla: Boolean(h1Bn && /সিসিটিভি/.test(h1Bn)),
-      themeAttr,
-      dayModeAxeViolations: dayAxe.violations.length,
-      dayAxeDetails: dayAxe.violations.map((v) => ({ id: v.id, nodes: v.nodes.length })),
+      nightTheme,
+      nightModeAxeViolations: nightAxe.violations.length,
     };
     await ctx.close();
   }

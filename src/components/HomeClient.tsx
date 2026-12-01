@@ -2,32 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Camera,
-  Wifi,
-  Server,
-  Mic,
-  Shield,
-  Wrench,
-  ArrowRight,
-  Phone,
-  MapPin,
-  CheckCircle2,
-} from "lucide-react";
-import { WhatsAppIcon } from "@/components/BrandIcons";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { CTABanner } from "@/components/CTABanner";
 import { usePreferences } from "@/components/PreferencesProvider";
-
-const iconMap = {
-  camera: Camera,
-  wifi: Wifi,
-  server: Server,
-  mic: Mic,
-  shield: Shield,
-  wrench: Wrench,
-};
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 export function HomeClient() {
   const { lang } = usePreferences();
@@ -39,14 +19,13 @@ export function HomeClient() {
       <section className="bg-security-grid relative overflow-hidden border-b border-slate-800/80 py-14 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-400">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
               {isBn
-                ? "ফরিদগঞ্জ, চাঁদপুর ও আশেপাশের এলাকায় সেবা"
-                : "Serving Faridganj, Chandpur & Surrounding Areas"}
-            </div>
+                ? "ফরিদগঞ্জ, চাঁদপুর ও আশেপাশের এলাকা"
+                : "Faridganj, Chandpur • Bangladesh"}
+            </p>
 
-            <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
               {isBn ? (
                 <>
                   বাসা ও ব্যবসার জন্য আধুনিক{" "}
@@ -71,24 +50,23 @@ export function HomeClient() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 {isBn ? "হোয়াটসঅ্যাপ পরামর্শ" : "WhatsApp Consultation"}
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
               >
                 {isBn ? "সাইট ভিজিট বুক করুন" : "Request Site Assessment"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href={siteConfig.contact.phoneConfigured ? siteConfig.contact.phoneHref : "/contact"}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-slate-500"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-slate-500"
               >
-                <Phone className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                {isBn ? "কল করুন" : "Call Now"}
+                {isBn ? "কল করুন" : "Call +880 1620-451073"}
               </a>
             </div>
 
@@ -122,18 +100,18 @@ export function HomeClient() {
 
           {/* Verified Hardware Showcase Panel */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-800 bg-[#0b1221]/90 p-5 shadow-2xl sm:p-6">
+            <div className="rounded-xl border border-slate-800 bg-[#0b1221]/90 p-5 shadow-xl sm:p-6">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
                   {isBn ? "সরবরাহকৃত আসল হার্ডওয়্যার" : "Verified Hardware Lineup"}
                 </span>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
-                  {isBn ? "ইন-স্টক প্যাকেজ" : "Ready Package"}
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                  {isBn ? "রেডি প্যাকেজ" : "Ready Package"}
                 </span>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-slate-800 bg-[#060a13] p-3 text-center">
+                <div className="rounded-lg border border-slate-800 bg-[#060a13] p-3 text-center">
                   <div className="flex h-28 items-center justify-center">
                     <Image
                       src="/images/products/wiz-color-audio-camera.png"
@@ -150,7 +128,7 @@ export function HomeClient() {
                   <p className="text-[11px] text-slate-400">2MP Bullet Camera</p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#060a13] p-3 text-center">
+                <div className="rounded-lg border border-slate-800 bg-[#060a13] p-3 text-center">
                   <div className="flex h-28 items-center justify-center">
                     <Image
                       src="/images/products/two-way-talk-camera.png"
@@ -167,7 +145,7 @@ export function HomeClient() {
                   <p className="text-[11px] text-slate-400">Built-in Mic &amp; Speaker</p>
                 </div>
 
-                <div className="col-span-2 flex items-center justify-between gap-4 rounded-xl border border-slate-800 bg-[#060a13] px-4 py-3">
+                <div className="col-span-2 flex items-center justify-between gap-4 rounded-lg border border-slate-800 bg-[#060a13] px-4 py-3">
                   <Image
                     src="/images/products/two-way-talk-4-channel-dvr.webp"
                     alt="Two-Way Talk 4-Channel DVR"
@@ -191,10 +169,10 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Services Grid — Clean Numbered Editorial Cards */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">
+          <p className="border-l-2 border-sky-500 pl-3 text-xs font-bold uppercase tracking-widest text-sky-400">
             {isBn ? "আমাদের মূল সেবাসমূহ" : "Our Core Services"}
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
@@ -208,32 +186,31 @@ export function HomeClient() {
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
-            const Icon = iconMap[service.icon];
-            return (
-              <Link
-                key={service.slug}
-                href={service.href}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0b1221] p-7 transition hover:border-sky-500/50 hover:bg-[#0e172b]"
-              >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-sky-400">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-white group-hover:text-sky-400">
-                    {isBn ? service.titleBn : service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                    {isBn ? service.shortDescBn : service.shortDesc}
-                  </p>
+          {services.map((service, idx) => (
+            <Link
+              key={service.slug}
+              href={service.href}
+              className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-[#0b1221] p-7 transition hover:border-sky-500/60 hover:bg-[#0e172b]"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <span className="font-mono text-xs font-bold tracking-widest text-sky-400">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-sky-400" aria-hidden="true" />
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400">
-                  {isBn ? "বিস্তারিত দেখুন" : "Explore Solution"}
-                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
-            );
-          })}
+                <h3 className="mt-5 text-lg font-bold text-white group-hover:text-sky-400">
+                  {isBn ? service.titleBn : service.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                  {isBn ? service.shortDescBn : service.shortDesc}
+                </p>
+              </div>
+              <span className="mt-6 text-xs font-semibold text-sky-400">
+                {isBn ? "বিস্তারিত দেখুন →" : "View Specifications →"}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -242,7 +219,7 @@ export function HomeClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              <p className="border-l-2 border-emerald-500 pl-3 text-xs font-bold uppercase tracking-widest text-emerald-400">
                 {isBn ? "কেন ব্রাইট টেক অ্যান্ড সিকিউরিটি?" : "Why Bright Tech & Security"}
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -260,24 +237,28 @@ export function HomeClient() {
             <div className="grid gap-4 sm:grid-cols-2">
               {[
                 {
+                  num: "01",
                   enTitle: "Site-First Consultation",
                   bnTitle: "সাইট-ফার্স্ট পরামর্শ",
                   enDesc: "We evaluate entrances, lighting, and blind spots before recommending cameras.",
                   bnDesc: "ক্যামেরা সাজেস্ট করার আগে প্রবেশপথ, আলো ও ব্লাইন্ড স্পট যাচাই করি।",
                 },
                 {
+                  num: "02",
                   enTitle: "Clean Cabling & Setup",
                   bnTitle: "পরিচ্ছন্ন ক্যাবলিং",
                   enDesc: "Organized PVC conduit/clip routing and secure power distribution.",
                   bnDesc: "সুরক্ষিত পিভিসি পাইপ/ক্লিপ দিয়ে গোছানো তার ও পাওয়ার সেটআপ।",
                 },
                 {
+                  num: "03",
                   enTitle: "Expatriate-Friendly Access",
                   bnTitle: "প্রবাসীদের জন্য সহজ এক্সেস",
                   enDesc: "Mobile app setup so families in Faridganj or abroad can check in anytime.",
                   bnDesc: "দেশ বা বিদেশ থেকে যেকোনো সময় মোবাইলে বাসা ও দোকান দেখার সুবিধা।",
                 },
                 {
+                  num: "04",
                   enTitle: "Local Maintenance",
                   bnTitle: "দ্রুত লোকাল মেইনটেন্যান্স",
                   enDesc: "Dedicated troubleshooting for existing DVR, NVR, and camera systems.",
@@ -288,8 +269,8 @@ export function HomeClient() {
                   key={item.enTitle}
                   className="rounded-xl border border-slate-800 bg-[#0b1221] p-5"
                 >
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-                  <h3 className="mt-3 text-sm font-bold text-white">
+                  <span className="font-mono text-xs font-bold text-emerald-400">{item.num}</span>
+                  <h3 className="mt-2 text-sm font-bold text-white">
                     {isBn ? item.bnTitle : item.enTitle}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
@@ -304,12 +285,12 @@ export function HomeClient() {
 
       {/* Verified WIZ Package & Product Showcase */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-sky-500/25 bg-gradient-to-br from-[#0b1221] via-[#0d1629] to-[#08101e] p-7 sm:p-10">
+        <div className="rounded-xl border border-sky-500/25 bg-gradient-to-br from-[#0b1221] via-[#0d1629] to-[#08101e] p-7 sm:p-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+              <p className="border-l-2 border-emerald-500 pl-3 text-xs font-bold uppercase tracking-widest text-emerald-400">
                 {isBn ? "জনপ্রিয় প্যাকেজ • ব্রাইট টেক অ্যান্ড সিকিউরিটি" : "Featured Package • Bright Tech & Security"}
-              </span>
+              </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 {isBn
                   ? "WIZ কালার অডিও ও টু-ওয়ে টক ৪-চ্যানেল প্যাকেজ"
@@ -338,8 +319,8 @@ export function HomeClient() {
                       "Mobile App Remote Viewing Setup",
                     ]
                 ).map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-emerald-400" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -351,14 +332,14 @@ export function HomeClient() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   {isBn ? "হোয়াটসঅ্যাপে প্যাকেজ দাম জানুন" : "Ask Package Price on WhatsApp"}
                 </a>
                 <Link
                   href="/contact?service=CCTV%20Camera%20Solutions"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-500/50"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-500/50"
                 >
                   {isBn ? "সাইট কনসাল্টেশন বুক করুন" : "Book Site Consultation"}
                 </Link>
@@ -385,7 +366,7 @@ export function HomeClient() {
               ].map((prod) => (
                 <div
                   key={prod.src}
-                  className="flex flex-col items-center justify-between rounded-xl border border-slate-800 bg-[#060a13] p-4 text-center"
+                  className="flex flex-col items-center justify-between rounded-lg border border-slate-800 bg-[#060a13] p-4 text-center"
                 >
                   <div className="flex h-36 w-full items-center justify-center">
                     <Image
