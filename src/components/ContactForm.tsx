@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { usePreferences } from "@/components/PreferencesProvider";
 
 interface ContactFormProps {
   defaultService?: string;
@@ -19,6 +20,9 @@ const serviceOptions = [
 ];
 
 export function ContactForm({ defaultService = "Security System Consultation" }: ContactFormProps) {
+  const { lang } = usePreferences();
+  const isBn = lang === "bn";
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [area, setArea] = useState("Faridganj");
@@ -37,19 +41,31 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
 
     if (name.trim().length < 2) {
       setStatus("error");
-      setFeedback("Please enter your full name (অনুগ্রহ করে আপনার নাম লিখুন).");
+      setFeedback(
+        isBn
+          ? "অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।"
+          : "Please enter your full name (অনুগ্রহ করে আপনার নাম লিখুন)."
+      );
       return;
     }
 
     if (!/^[+\d\s-]{8,18}$/.test(phone.trim())) {
       setStatus("error");
-      setFeedback("Please enter a valid phone or WhatsApp number (সঠিক মোবাইল নম্বর দিন).");
+      setFeedback(
+        isBn
+          ? "অনুগ্রহ করে সঠিক মোবাইল বা হোয়াটসঅ্যাপ নম্বর দিন।"
+          : "Please enter a valid phone or WhatsApp number (সঠিক মোবাইল নম্বর দিন)."
+      );
       return;
     }
 
     if (message.trim().length < 10) {
       setStatus("error");
-      setFeedback("Please briefly describe your property or security requirement.");
+      setFeedback(
+        isBn
+          ? "অনুগ্রহ করে আপনার বাসা বা দোকানের প্রয়োজনীয়তা সংক্ষেপে লিখুন।"
+          : "Please briefly describe your property or security requirement."
+      );
       return;
     }
 
@@ -79,7 +95,9 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
       setMessage("");
     } catch {
       setStatus("error");
-      setFeedback("Network error occurred. Please try again.");
+      setFeedback(
+        isBn ? "নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।" : "Network error occurred. Please try again."
+      );
     }
   }
 
@@ -102,7 +120,7 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-200">
-            Your Name / আপনার নাম <span className="text-sky-400">*</span>
+            {isBn ? "আপনার নাম" : "Your Name"} <span className="text-sky-400">*</span>
           </label>
           <input
             id="name"
@@ -112,14 +130,15 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
             maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g., Md. Hasan"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            placeholder={isBn ? "যেমন: মোঃ হাসান" : "e.g., Md. Hasan"}
+            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
           />
         </div>
 
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-slate-200">
-            Phone / WhatsApp Number <span className="text-sky-400">*</span>
+            {isBn ? "মোবাইল / হোয়াটসঅ্যাপ নম্বর" : "Phone / WhatsApp Number"}{" "}
+            <span className="text-sky-400">*</span>
           </label>
           <input
             id="phone"
@@ -130,7 +149,7 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="01XXXXXXXXX"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
           />
         </div>
       </div>
@@ -138,7 +157,7 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="area" className="block text-sm font-medium text-slate-200">
-            Location / এলাকা
+            {isBn ? "এলাকা / ঠিকানা" : "Location / Area"}
           </label>
           <input
             id="area"
@@ -148,13 +167,13 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
             value={area}
             onChange={(e) => setArea(e.target.value)}
             placeholder="Faridganj, Chandpur"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
           />
         </div>
 
         <div>
           <label htmlFor="service" className="block text-sm font-medium text-slate-200">
-            Required Service / সেবার ধরন
+            {isBn ? "সেবার ধরন" : "Required Service"}
           </label>
           <select
             id="service"
@@ -174,7 +193,8 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
 
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-slate-200">
-          Property Details &amp; Requirement / বিস্তারিত <span className="text-sky-400">*</span>
+          {isBn ? "প্রয়োজনীয়তা ও বিস্তারিত" : "Property Details & Requirement"}{" "}
+          <span className="text-sky-400">*</span>
         </label>
         <textarea
           id="message"
@@ -185,7 +205,7 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="বাসা, দোকান, অফিস বা প্রতিষ্ঠানের জন্য কতটি ক্যামেরা বা কী ধরনের সাপোর্ট প্রয়োজন তা লিখুন..."
-          className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#060a13] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
         />
       </div>
 
@@ -215,7 +235,13 @@ export function ContactForm({ defaultService = "Security System Consultation" }:
         className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        {status === "submitting" ? "Submitting..." : "Submit Inquiry / অনুরোধ পাঠান"}
+        {status === "submitting"
+          ? isBn
+            ? "পাঠানো হচ্ছে..."
+            : "Submitting..."
+          : isBn
+            ? "অনুরোধ পাঠান"
+            : "Submit Inquiry"}
       </button>
     </form>
   );

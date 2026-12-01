@@ -9,8 +9,11 @@ export interface ServiceItem {
   productImage?: string;
   productImageAlt?: string;
   highlights: string[];
+  highlightsBn: string[];
   useCases: string[];
+  useCasesBn: string[];
   faq: { q: string; a: string }[];
+  faqBn: { q: string; a: string }[];
 }
 
 export const services: ServiceItem[] = [
@@ -32,11 +35,23 @@ export const services: ServiceItem[] = [
       "Mobile app remote viewing setup for homeowners and expatriate families",
       "Clean, concealed cabling and organized power distribution",
     ],
+    highlightsBn: [
+      "বাসা ও দোকানের উপযোগী ইনডোর ডোম ও আউটডোর ওয়েদারপ্রুফ বুলেট ক্যামেরা পরিকল্পনা",
+      "গেট, গলি ও বাউন্ডারির জন্য নাইট-ভিশন ও কালার অডিও কভারেজ যাচাই",
+      "প্রবাসী ও ব্যস্ত মালিকদের জন্য মোবাইলে লাইভ দেখার অ্যাপ সেটআপ",
+      "পরিচ্ছন্ন পিভিসি পাইপ/ক্লিপ ক্যাবলিং এবং সুরক্ষিত পাওয়ার ডিস্ট্রিবিউশন",
+    ],
     useCases: [
       "Residential homes & multi-story buildings",
       "Retail shops, pharmacies & bazaar storefronts",
       "Mosques, madrasas & local schools",
       "Warehouses, clinics & commercial offices",
+    ],
+    useCasesBn: [
+      "বাসাবাড়ি ও বহুতল ভবন",
+      "দোকান, ফার্মেসি ও বাজারের শোরুম",
+      "মসজিদ, মাদরাসা ও স্কুল-কলেজ",
+      "গুদাম, ক্লিনিক ও বাণিজ্যিক অফিস",
     ],
     faq: [
       {
@@ -46,6 +61,16 @@ export const services: ServiceItem[] = [
       {
         q: "Can I view my cameras from abroad or Dhaka on my phone?",
         a: "Yes. When connected to local internet/Wi-Fi, modern DVR and NVR systems support mobile app viewing from anywhere.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "আমার বাসা বা দোকানে কয়টি ক্যামেরা লাগবে তা কীভাবে বুঝব?",
+        a: "আমরা প্রথমে সাইট ভিজিট বা পরামর্শের মাধ্যমে প্রবেশপথ, ব্লাইন্ড স্পট ও আলোর অবস্থা দেখে সঠিক ক্যামেরা সংখ্যা ও পজিশন নির্ধারণ করে দিই।",
+      },
+      {
+        q: "বিদেশ বা ঢাকা থেকে কি মোবাইলে ক্যামেরা দেখা যাবে?",
+        a: "হ্যাঁ। বাসায় বা দোকানে ইন্টারনেট (Wi-Fi/ব্রডব্যান্ড) থাকলে আধুনিক DVR ও NVR সিস্টেমের মাধ্যমে বিশ্বের যেকোনো জায়গা থেকে লাইভ ও রেকর্ড করা ভিডিও দেখা যায়।",
       },
     ],
   },
@@ -65,11 +90,23 @@ export const services: ServiceItem[] = [
       "Scalable network design for multi-floor buildings and commercial complexes",
       "Smart motion-zone configuration and NVR integration",
     ],
+    highlightsBn: [
+      "একটি মাত্র PoE (Power over Ethernet) ক্যাবলে পাওয়ার ও ডেটা—পরিচ্ছন্ন ইনস্টলেশন",
+      "চেহারা ও গাড়ির নম্বর স্পষ্টভাবে চেনার জন্য হাই-রেজোলিউশন ডিজিটাল ভিডিও",
+      "বহুতল ভবন ও মার্কেটের জন্য সহজে সম্প্রসারণযোগ্য নেটওয়ার্ক ডিজাইন",
+      "স্মার্ট মোশন-ডিটেকশন জোন ও NVR ইন্টিগ্রেশন",
+    ],
     useCases: [
       "Commercial offices & clinics",
       "Multi-unit residential buildings",
       "Showrooms, jewelry stores & pharmacies",
       "Educational campuses",
+    ],
+    useCasesBn: [
+      "বাণিজ্যিক অফিস ও ক্লিনিক",
+      "বহুতল আবাসিক ভবন",
+      "শোরুম, জুয়েলারি ও ফার্মেসি",
+      "শিক্ষা প্রতিষ্ঠান ও ক্যাম্পাস",
     ],
     faq: [
       {
@@ -79,6 +116,16 @@ export const services: ServiceItem[] = [
       {
         q: "Do IP cameras require internet to record locally?",
         a: "No. An IP camera system connected to an NVR records locally on the hard drive even without internet; internet is only needed for remote mobile viewing.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "IP ক্যামেরা ও সাধারণ এনালগ HD ক্যামেরার মধ্যে পার্থক্য কী?",
+        a: "IP ক্যামেরা নেটওয়ার্ক ক্যাবলের (PoE) মাধ্যমে ডিজিটাল ভিডিও পাঠায় এবং বেশি স্পষ্ট ছবি ও স্কেলেবিলিটি দেয়; আর এনালগ HD ক্যামেরা কো-অ্যাক্সিয়াল ক্যাবলে DVR-এ যুক্ত হয়।",
+      },
+      {
+        q: "লোকাল রেকর্ডিংয়ের জন্য কি সবসময় ইন্টারনেট লাগে?",
+        a: "না। NVR ও হার্ডডিস্ক থাকলে ইন্টারনেট ছাড়াই লোকাল রেকর্ডিং চলতে থাকে। শুধু মোবাইল থেকে দূরবর্তী লাইভ দেখার জন্য ইন্টারনেট প্রয়োজন।",
       },
     ],
   },
@@ -100,10 +147,21 @@ export const services: ServiceItem[] = [
       "UPS/power backup compatibility guidance to reduce recording gaps",
       "Playback training and mobile app configuration for owners",
     ],
+    highlightsBn: [
+      "HD ক্যামেরার জন্য DVR এবং IP ক্যামেরা নেটওয়ার্কের জন্য NVR সেটআপ",
+      "ক্যামেরা সংখ্যা ও দিনের হিসাব অনুযায়ী সঠিক সার্ভেইলেন্স হার্ডডিস্ক পরিকল্পনা",
+      "বিদ্যুৎ চলে গেলেও রেকর্ডিং চালু রাখতে UPS/IPS ব্যাকআপ গাইডলাইন",
+      "পুরনো ফুটেজ প্লেব্যাক ও মোবাইল অ্যাপ ব্যবহারের হাতে-কলমে প্রশিক্ষণ",
+    ],
     useCases: [
       "4, 8, or 16+ channel shop & office recording",
       "24/7 perimeter recording with motion alerts",
       "Upgrading legacy recorders to modern mobile-ready units",
+    ],
+    useCasesBn: [
+      "৪, ৮ বা ১৬+ চ্যানেল দোকান ও অফিস রেকর্ডিং",
+      "মোশন অ্যালার্টসহ ২৪/৭ গেট ও বাউন্ডারি মনিটরিং",
+      "পুরনো রেকর্ডার পরিবর্তন করে আধুনিক মোবাইল-সাপোর্টেড ইউনিটে আপগ্রেড",
     ],
     faq: [
       {
@@ -113,6 +171,16 @@ export const services: ServiceItem[] = [
       {
         q: "How many days of footage can a system store?",
         a: "Retention depends on hard drive capacity, camera count, resolution, and whether recording is continuous or motion-triggered. We calculate this during consultation.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "আমার জন্য DVR ভালো হবে নাকি NVR?",
+        a: "আপনি যদি এনালগ HD ক্যামেরা ব্যবহার করেন তবে DVR, আর নেটওয়ার্ক IP ক্যামেরা ব্যবহার করলে NVR বেছে নিতে হবে।",
+      },
+      {
+        q: "একটি হার্ডডিস্কে কত দিনের ভিডিও সেভ থাকে?",
+        a: "এটি হার্ডডিস্কের সাইজ (যেমন 500GB, 1TB, 2TB), ক্যামেরার সংখ্যা ও রেজোলিউশনের ওপর নির্ভর করে। কনসাল্টেশনের সময় আমরা সঠিক হিসাব জানিয়ে দিই।",
       },
     ],
   },
@@ -134,10 +202,21 @@ export const services: ServiceItem[] = [
       "Quick Wi-Fi or wired setup with motion notifications",
       "Simple app walkthrough so family members can use it easily",
     ],
+    highlightsBn: [
+      "মোবাইল অ্যাপ থেকেই সরাসরি কথা বলা ও শোনার রিয়েল-টাইম টু-ওয়ে অডিও",
+      "বাসার মূল গেট, দোকানের কাউন্টার ও প্রবীণদের খোঁজখবর রাখার জন্য আদর্শ",
+      "সহজ Wi-Fi বা ক্যাবল সেটআপ ও তাৎক্ষণিক মোশন নোটিফিকেশন",
+      "পরিবারের সবাই যেন সহজে চালাতে পারেন সেজন্য সহজ অ্যাপ প্রশিক্ষণ",
+    ],
     useCases: [
       "Home main gates & apartment doors",
       "Expatriate families checking in with home",
       "Small shop counters & reception desks",
+    ],
+    useCasesBn: [
+      "বাসার মেইন গেট ও ফ্ল্যাটের দরজা",
+      "প্রবাস থেকে পরিবারের সাথে সরাসরি যোগাযোগ",
+      "ছোট দোকানের কাউন্টার ও রিসেপশন ডেস্ক",
     ],
     faq: [
       {
@@ -147,6 +226,16 @@ export const services: ServiceItem[] = [
       {
         q: "Do two-way talk cameras need Wi-Fi?",
         a: "Most smart two-way talk cameras connect via Wi-Fi (or Ethernet where supported) to enable live audio and remote notifications.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "ফোন থেকেই কি গেটের সামনে দাঁড়ানো ব্যক্তির সাথে কথা বলা যাবে?",
+        a: "হ্যাঁ। টু-ওয়ে টক ক্যামেরায় বিল্ট-ইন মাইক্রোফোন ও স্পিকার থাকায় অ্যাপের মাধ্যমে দুই দিক থেকেই স্পষ্ট কথা বলা ও শোনা যায়।",
+      },
+      {
+        q: "টু-ওয়ে টক ক্যামেরার জন্য কি Wi-Fi দরকার?",
+        a: "দূর থেকে লাইভ অডিও ও নোটিফিকেশন পেতে সাধারণত Wi-Fi বা ব্রডব্যান্ড ইন্টারনেট সংযোগ প্রয়োজন হয়।",
       },
     ],
   },
@@ -166,10 +255,21 @@ export const services: ServiceItem[] = [
       "Power supply organization and clean recorder placement",
       "Full live testing and owner training before project handover",
     ],
+    highlightsBn: [
+      "ড্রিল বা মাউন্টিং করার আগে প্রতিটি কোণ ও ব্লাইন্ড স্পট যাচাই",
+      "রোদ-বৃষ্টি থেকে তার সুরক্ষিত রাখতে পরিপাটি পিভিসি পাইপ/ক্লিপ ক্যাবলিং",
+      "পাওয়ার অ্যাডাপ্টার ও রেকর্ডার নিরাপদ ও গোছানোভাবে স্থাপন",
+      "লাইভ টেস্ট এবং মালিককে প্লেব্যাক বুঝিয়ে দিয়ে হ্যান্ডওভার",
+    ],
     useCases: [
       "New residential & commercial installations",
       "Multi-camera bazaar & showroom setups",
       "Relocating or expanding existing camera layouts",
+    ],
+    useCasesBn: [
+      "নতুন বাসাবাড়ি ও বাণিজ্যিক ভবনে সম্পূর্ণ সেটআপ",
+      "বাজারের দোকান ও শোরুমে মাল্টি-ক্যামেরা ইনস্টলেশন",
+      "পুরনো ক্যামেরা স্থানান্তর বা নতুন ক্যামেরা সংযোজন",
     ],
     faq: [
       {
@@ -179,6 +279,16 @@ export const services: ServiceItem[] = [
       {
         q: "Do you help set up the mobile app after installation?",
         a: "Yes, we configure remote viewing on your smartphone and walk you through playback and basic controls.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "আপনারা কি ফরিদগঞ্জ ও চাঁদপুরের আশেপাশের এলাকায় ইনস্টলেশন করেন?",
+        a: "হ্যাঁ, আমাদের মূল সার্ভিস এলাকা ফরিদগঞ্জ উপজেলা এবং চাঁদপুর জেলার আশেপাশের এলাকা।",
+      },
+      {
+        q: "ইনস্টলেশনের পর কি মোবাইলে অ্যাপ সেটআপ করে দেওয়া হয়?",
+        a: "অবশ্যই। আমরা আপনার স্মার্টফোনে অ্যাপ সেটআপ করে লাইভ ভিউ ও পুরনো ভিডিও দেখার নিয়ম বুঝিয়ে দিই।",
       },
     ],
   },
@@ -198,10 +308,21 @@ export const services: ServiceItem[] = [
       "Connector (BNC/DC/RJ45) replacement and cable repair",
       "Mobile viewing reconfiguration after router or phone changes",
     ],
+    highlightsBn: [
+      "'No Video / No Signal' সমস্যা ও পাওয়ার অ্যাডাপ্টার ত্রুটি নির্ণয় ও সমাধান",
+      "DVR/NVR হার্ডডিস্ক হেলথ চেক এবং নিয়মিত রেকর্ডিং নিশ্চিত করা",
+      "নষ্ট BNC/DC/RJ45 কানেক্টর পরিবর্তন ও ক্ষতিগ্রস্ত ক্যাবল মেরামত",
+      "রাউটার বা ফোন বদলানোর পর মোবাইল অ্যাপ পুনরায় কানেক্ট করা",
+    ],
     useCases: [
       "Existing systems with offline or flickering cameras",
       "Shops needing urgent recording restoration",
       "Periodic preventive checkups for institutions",
+    ],
+    useCasesBn: [
+      "অফলাইন বা ঝাপসা হয়ে যাওয়া পুরনো ক্যামেরা ঠিক করা",
+      "দোকান বা অফিসের বন্ধ হয়ে যাওয়া রেকর্ডিং দ্রুত চালু করা",
+      "প্রতিষ্ঠানের সিসিটিভি সিস্টেমের নিয়মিত চেকআপ",
     ],
     faq: [
       {
@@ -211,6 +332,16 @@ export const services: ServiceItem[] = [
       {
         q: "Why did my mobile app stop showing live video after I changed my Wi-Fi router?",
         a: "Router or password changes often disconnect the DVR/NVR from the internet. We can reconnect and reconfigure your mobile app.",
+      },
+    ],
+    faqBn: [
+      {
+        q: "অন্য কারো মাধ্যমে লাগানো পুরনো সিসিটিভি সিস্টেম কি আপনারা সার্ভিসিং করেন?",
+        a: "হ্যাঁ। আমরা যেকোনো পুরনো DVR, NVR, ক্যাবল ও ক্যামেরা সিস্টেমের ত্রুটি পরীক্ষা করে মেরামত করে দিই।",
+      },
+      {
+        q: "নতুন Wi-Fi রাউটার লাগানোর পর মোবাইলে ক্যামেরা দেখা যাচ্ছে না কেন?",
+        a: "রাউটার বা পাসওয়ার্ড পরিবর্তন করলে DVR/NVR ইন্টারনেট থেকে বিচ্ছিন্ন হয়ে যায়। আমরা দ্রুত রিকানেক্ট ও কনফিগার করে দিতে পারি।",
       },
     ],
   },

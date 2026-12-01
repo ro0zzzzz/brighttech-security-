@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="dark"] {
   --bg-primary: #060a13;
   --bg-surface: #0b1221;
   --bg-card: #111a2e;
@@ -9,6 +10,19 @@
   --accent-emerald: #10b981;
   --text-primary: #f8fafc;
   --text-muted: #94a3b8;
+  --grid-line: rgba(148, 163, 184, 0.04);
+}
+
+html[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --accent-cyan: #0284c7;
+  --accent-emerald: #059669;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --grid-line: rgba(15, 23, 42, 0.04);
 }
 
 html {
@@ -21,14 +35,100 @@ body {
   font-family: var(--font-jakarta), var(--font-bangla), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Subtle architectural grid background */
 .bg-security-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+/* Day Mode (Light) Semantic Surface & Contrast Remapping */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-\[\#060a13\] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .bg-\[\#060a13\]\/90 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-theme="light"] .bg-\[\#0b1221\],
+html[data-theme="light"] .bg-\[\#0b1221\]\/90,
+html[data-theme="light"] .bg-\[\#080d19\],
+html[data-theme="light"] .bg-\[\#050811\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-\[\#111a2e\],
+html[data-theme="light"] .bg-slate-950\/60,
+html[data-theme="light"] .bg-slate-900,
+html[data-theme="light"] .bg-slate-900\/80,
+html[data-theme="light"] .bg-slate-900\/70 {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #ffffff, #f1f5f9, #e0f2fe) !important;
+}
+
+html[data-theme="light"] .hover\:bg-\[\#0e172b\]:hover,
+html[data-theme="light"] .hover\:bg-slate-800:hover,
+html[data-theme="light"] .hover\:bg-slate-800\/70:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-800\/80,
+html[data-theme="light"] .border-slate-800\/90,
+html[data-theme="light"] .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-sky-400,
+html[data-theme="light"] .text-sky-300\/90 {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-indigo-300 {
+  color: #4338ca !important;
+}
+
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300 {
+  color: #78350f !important;
+}
+
+html[data-theme="light"] .text-amber-400 {
+  color: #b45309 !important;
+}
+
+/* Preserve dark text on solid accent CTA buttons */
+html[data-theme="light"] .bg-sky-500,
+html[data-theme="light"] .bg-emerald-500 {
+  color: #020617 !important;
 }
 
 /* Accessible focus ring */

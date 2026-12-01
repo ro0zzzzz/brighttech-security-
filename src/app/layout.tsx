@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
+import { PreferencesProvider } from "@/components/PreferencesProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
@@ -65,8 +66,10 @@ export default function RootLayout({
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    telephone: siteConfig.contact.phoneDisplay,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Gridkalindia Bazar, Abdur Rashid Super Market",
       addressLocality: siteConfig.location.upazila,
       addressRegion: siteConfig.location.district,
       addressCountry: "BD",
@@ -78,7 +81,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${jakarta.variable} ${bangla.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${jakarta.variable} ${bangla.variable}`}>
       <body className="flex min-h-screen flex-col bg-[#060a13] text-slate-100 antialiased">
         <a
           href="#main-content"
@@ -90,11 +93,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <PreferencesProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </PreferencesProvider>
         <AnalyticsScripts />
       </body>
     </html>

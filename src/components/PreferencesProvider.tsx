@@ -1,0 +1,88 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Language = "en" | "bn";
+export type ThemeMode = "dark" | "light";
+
+interface PreferencesContextValue {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  toggleLang: () => void;
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
+}
+
+const PreferencesContext = createContext<PreferencesContextValue>({
+  lang: "en",
+  setLang: () => {},
+  toggleLang: () => {},
+  theme: "dark",
+  setTheme: () => {},
+  toggleTheme: () => {},
+});
+
+export function PreferencesProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Language>("en");
+  const [theme, setThemeState] = useState<ThemeMode>("dark");
+
+  useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem("bts_lang");
+      if (savedLang === "bn" || savedLang === "en") {
+        setLangState(savedLang);
+        document.documentElement.lang = savedLang;
+      }
+      const savedTheme = localStorage.getItem("bts_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setThemeState(savedTheme);
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, []);
+
+  function setLang(next: Language) {
+    setLangState(next);
+    document.documentElement.lang = next;
+    try {
+      localStorage.setItem("bts_lang", next);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function toggleLang() {
+    setLang(lang === "en" ? "bn" : "en");
+  }
+
+  function setTheme(next: ThemeMode) {
+    setThemeState(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("bts_theme", next);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function toggleTheme() {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }
+
+  return (
+    <PreferencesContext.Provider
+      value={{ lang, setLang, toggleLang, theme, setTheme, toggleTheme }}
+    >
+      {children}
+    </PreferencesContext.Provider>
+  );
+}
+
+export function usePreferences() {
+  return useContext(PreferencesContext);
+}

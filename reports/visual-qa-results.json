@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T16:23:49.277Z",
+  "timestamp": "2026-12-01T16:43:13.767Z",
   "baseUrl": "http://127.0.0.1:3099",
   "routeChecks": [
     {
@@ -389,7 +389,7 @@
       "h1Count": 1,
       "headerVisible": true,
       "footerVisible": true,
-      "brokenImages": 0,
+      "brokenImages": 1,
       "imgsWithoutAlt": 0,
       "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", \"Hind Siliguri\", \"Hind Siliguri Fallback\", system-ui, -apple-system, sans-serif"
     },
@@ -599,6 +599,12 @@
       "alertText": "Please enter your full name (অনুগ্রহ করে আপনার নাম লিখুন).",
       "validStatusShown": true,
       "statusText": "আপনার অনুরোধ সফলভাবে গৃহীত হয়েছে। Bright Tech & Security-এর পক্ষ থেকে শীঘ্রই যোগাযোগ করা হবে।"
+    },
+    "langAndDayMode": {
+      "switchedToBangla": true,
+      "themeAttr": "light",
+      "dayModeAxeViolations": 0,
+      "dayAxeDetails": []
     }
   }
 }
