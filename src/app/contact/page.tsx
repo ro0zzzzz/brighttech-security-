@@ -63,8 +63,10 @@ export default async function ContactPage({
                 <li className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">Phone</p>
-                    <p className="mt-0.5 text-slate-400">{siteConfig.contact.phoneDisplay}</p>
+                    <p className="font-semibold text-white">Phone / Helpline</p>
+                    <p className="mt-0.5 text-slate-400">
+                      {siteConfig.contact.phoneDisplay} • {siteConfig.contact.secondaryPhone}
+                    </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -85,7 +87,7 @@ export default async function ContactPage({
                   <li className="flex items-start gap-3">
                     <Globe className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
                     <div>
-                      <p className="font-semibold text-white">Facebook Page</p>
+                      <p className="font-semibold text-white">Social &amp; Video Channels</p>
                       <a
                         href={siteConfig.contact.facebookUrl}
                         target="_blank"
@@ -94,6 +96,16 @@ export default async function ContactPage({
                       >
                         facebook.com/brighttechandsecurity
                       </a>
+                      {siteConfig.contact.youtubeUrl ? (
+                        <a
+                          href={siteConfig.contact.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 block text-sky-400 hover:underline"
+                        >
+                          youtube.com/@BRIGHTTECHSECURITY
+                        </a>
+                      ) : null}
                     </div>
                   </li>
                 ) : null}

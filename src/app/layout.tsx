@@ -33,11 +33,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: "Bright Tech & Security | CCTV Surveillance & Security Solutions",
     description: siteConfig.description,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Bright Tech & Security — Faridganj, Chandpur",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bright Tech & Security | Faridganj, Chandpur",
     description: siteConfig.description,
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

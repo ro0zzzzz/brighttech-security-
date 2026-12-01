@@ -48,6 +48,8 @@ export const siteConfig = {
     email: rawEmail || "Pending client confirmation",
     emailConfigured: Boolean(rawEmail && !rawEmail.includes("example.com")),
     facebookUrl: rawFacebook,
+    youtubeUrl: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/@BRIGHTTECHSECURITY",
+    secondaryPhone: "01319279099",
   },
   tracking: {
     ga4Id: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || "",

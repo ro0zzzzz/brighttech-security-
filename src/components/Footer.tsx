@@ -105,6 +105,19 @@ export function Footer() {
                   </a>
                 </li>
               ) : null}
+              {siteConfig.contact.youtubeUrl ? (
+                <li className="flex items-center gap-2.5">
+                  <Globe className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                  <a
+                    href={siteConfig.contact.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                  >
+                    YouTube (@BRIGHTTECHSECURITY)
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

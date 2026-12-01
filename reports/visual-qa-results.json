@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T16:00:48.002Z",
+  "timestamp": "2026-12-01T16:23:49.277Z",
   "baseUrl": "http://127.0.0.1:3099",
   "routeChecks": [
     {
@@ -389,7 +389,7 @@
       "h1Count": 1,
       "headerVisible": true,
       "footerVisible": true,
-      "brokenImages": 1,
+      "brokenImages": 0,
       "imgsWithoutAlt": 0,
       "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", \"Hind Siliguri\", \"Hind Siliguri Fallback\", system-ui, -apple-system, sans-serif"
     },
