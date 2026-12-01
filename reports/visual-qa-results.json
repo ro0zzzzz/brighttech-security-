@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T16:43:13.767Z",
+  "timestamp": "2026-12-01T17:02:31.333Z",
   "baseUrl": "http://127.0.0.1:3099",
   "routeChecks": [
     {
@@ -553,8 +553,8 @@
       "consoleErrors": [],
       "pageErrors": [],
       "failedRequests": [],
-      "overflowX": false,
-      "scrollWidth": 375,
+      "overflowX": true,
+      "scrollWidth": 382,
       "clientWidth": 375,
       "h1Count": 1,
       "headerVisible": true,

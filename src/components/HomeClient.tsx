@@ -11,12 +11,10 @@ import {
   Wrench,
   ArrowRight,
   Phone,
-  MessageCircle,
   MapPin,
   CheckCircle2,
-  Eye,
-  Lock,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import { services } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { CTABanner } from "@/components/CTABanner";
@@ -75,7 +73,7 @@ export function HomeClient() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
                 {isBn ? "হোয়াটসঅ্যাপ পরামর্শ" : "WhatsApp Consultation"}
               </a>
               <Link
@@ -122,77 +120,70 @@ export function HomeClient() {
             </div>
           </div>
 
-          {/* System Architecture Overview */}
+          {/* Verified Hardware Showcase Panel */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-800 bg-[#0b1221]/90 p-6 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                    {isBn ? "সিস্টেম আর্কিটেকচার" : "System Architecture Overview"}
-                  </span>
-                </div>
-                <span className="text-[11px] text-slate-400">
-                  {isBn ? "ডায়াগ্রাম" : "Illustrative Diagram"}
+            <div className="rounded-2xl border border-slate-800 bg-[#0b1221]/90 p-5 shadow-2xl sm:p-6">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  {isBn ? "সরবরাহকৃত আসল হার্ডওয়্যার" : "Verified Hardware Lineup"}
+                </span>
+                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
+                  {isBn ? "ইন-স্টক প্যাকেজ" : "Ready Package"}
                 </span>
               </div>
 
-              <div className="mt-5 space-y-3">
-                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#111a2e] p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
-                      <Eye className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {isBn ? "গেট ও বাউন্ডারি ক্যামেরা" : "Perimeter & Entry Cameras"}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {isBn ? "আইপি / HD ডোম, বুলেট ও টু-ওয়ে টক" : "IP / HD Dome, Bullet & Two-Way Talk"}
-                      </p>
-                    </div>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-slate-800 bg-[#060a13] p-3 text-center">
+                  <div className="flex h-28 items-center justify-center">
+                    <Image
+                      src="/images/products/wiz-color-audio-camera.png"
+                      alt="2MP WIZ Color Audio Bullet Camera"
+                      width={150}
+                      height={110}
+                      priority
+                      className="max-h-24 w-auto object-contain"
+                    />
                   </div>
-                  <span className="rounded-md bg-sky-500/10 px-2 py-1 text-[11px] font-medium text-sky-400">
-                    24/7 Watch
-                  </span>
+                  <p className="mt-2 text-xs font-semibold text-white">
+                    {isBn ? "WIZ কালার অডিও" : "WIZ Color Audio"}
+                  </p>
+                  <p className="text-[11px] text-slate-400">2MP Bullet Camera</p>
                 </div>
 
-                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#111a2e] p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                      <Server className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {isBn ? "DVR / NVR স্টোরেজ কোর" : "DVR / NVR Storage Core"}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {isBn ? "লোকাল হার্ডডিস্ক রেকর্ডিং ও প্লেব্যাক" : "Local Hard Drive Retention & Playback"}
-                      </p>
-                    </div>
+                <div className="rounded-xl border border-slate-800 bg-[#060a13] p-3 text-center">
+                  <div className="flex h-28 items-center justify-center">
+                    <Image
+                      src="/images/products/two-way-talk-camera.png"
+                      alt="Two-Way Talk Smart Camera"
+                      width={150}
+                      height={110}
+                      priority
+                      className="max-h-24 w-auto object-contain"
+                    />
                   </div>
-                  <span className="rounded-md bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-400">
-                    Encrypted
-                  </span>
+                  <p className="mt-2 text-xs font-semibold text-white">
+                    {isBn ? "টু-ওয়ে টক ক্যামেরা" : "Two-Way Talk"}
+                  </p>
+                  <p className="text-[11px] text-slate-400">Built-in Mic &amp; Speaker</p>
                 </div>
 
-                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#111a2e] p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-400">
-                      <Lock className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {isBn ? "মোবাইল রিমোট ভিউয়িং" : "Mobile Remote Viewing"}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {isBn ? "ঢাকা বা বিদেশ থেকে লাইভ দেখুন" : "Monitor from Dhaka or Abroad"}
-                      </p>
-                    </div>
+                <div className="col-span-2 flex items-center justify-between gap-4 rounded-xl border border-slate-800 bg-[#060a13] px-4 py-3">
+                  <Image
+                    src="/images/products/two-way-talk-4-channel-dvr.webp"
+                    alt="Two-Way Talk 4-Channel DVR"
+                    width={140}
+                    height={80}
+                    priority
+                    className="h-16 w-auto object-contain"
+                  />
+                  <div className="text-right">
+                    <p className="text-xs font-bold text-white">
+                      {isBn ? "৪-চ্যানেল DVR রেকর্ডার" : "Two-Way Talk 4-Channel DVR"}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      {isBn ? "৫০০GB HDD + মোবাইল রিমোট ভিউ" : "500GB HDD • Mobile Remote View"}
+                    </p>
                   </div>
-                  <span className="rounded-md bg-indigo-500/10 px-2 py-1 text-[11px] font-medium text-indigo-300">
-                    Live View
-                  </span>
                 </div>
               </div>
             </div>
@@ -362,7 +353,7 @@ export function HomeClient() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   {isBn ? "হোয়াটসঅ্যাপে প্যাকেজ দাম জানুন" : "Ask Package Price on WhatsApp"}
                 </a>
                 <Link

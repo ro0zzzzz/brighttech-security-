@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, MessageCircle, ArrowRight } from "lucide-react";
+import { Phone, ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { usePreferences } from "@/components/PreferencesProvider";
@@ -47,7 +48,7 @@ export function CTABanner({
               onClick={() => trackEvent("whatsapp_click", { placement: "cta_banner", service: serviceContext })}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               {isBn ? "হোয়াটসঅ্যাপে কথা বলুন" : "WhatsApp Inquiry"}
             </a>
             <a

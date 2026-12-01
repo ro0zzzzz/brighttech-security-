@@ -1,6 +1,7 @@
 "use client";
 
-import { MapPin, Phone, Mail, MessageCircle, Clock, Globe } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { FacebookIcon, YouTubeIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { ContactForm } from "@/components/ContactForm";
 import { usePreferences } from "@/components/PreferencesProvider";
@@ -54,7 +55,9 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
               </h2>
               <ul className="mt-5 space-y-4 text-sm text-slate-300">
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-400">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <div>
                     <p className="font-semibold text-white">
                       {isBn ? "ঠিকানা ও সার্ভিস এলাকা" : "Service Area & Address"}
@@ -63,7 +66,9 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-400">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <div>
                     <p className="font-semibold text-white">
                       {isBn ? "ফোন / হেল্পলাইন" : "Phone / Helpline"}
@@ -74,7 +79,9 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-300">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <div>
                     <p className="font-semibold text-white">
                       {isBn ? "ইমেইল" : "Email"}
@@ -83,7 +90,9 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-300">
+                    <Clock className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <div>
                     <p className="font-semibold text-white">
                       {isBn ? "পরামর্শের সময়" : "Consultation Hours"}
@@ -93,10 +102,12 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                 </li>
                 {siteConfig.contact.facebookUrl ? (
                   <li className="flex items-start gap-3">
-                    <Globe className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-400">
+                      <FacebookIcon className="h-4 w-4" />
+                    </span>
                     <div>
                       <p className="font-semibold text-white">
-                        {isBn ? "ফেসবুক ও ইউটিউব" : "Social & Video Channels"}
+                        {isBn ? "ফেসবুক পেজ" : "Facebook Page"}
                       </p>
                       <a
                         href={siteConfig.contact.facebookUrl}
@@ -106,16 +117,26 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                       >
                         facebook.com/brighttechandsecurity
                       </a>
-                      {siteConfig.contact.youtubeUrl ? (
-                        <a
-                          href={siteConfig.contact.youtubeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1 block text-sky-400 hover:underline"
-                        >
-                          youtube.com/@BRIGHTTECHSECURITY
-                        </a>
-                      ) : null}
+                    </div>
+                  </li>
+                ) : null}
+                {siteConfig.contact.youtubeUrl ? (
+                  <li className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-400">
+                      <YouTubeIcon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-white">
+                        {isBn ? "ইউটিউব চ্যানেল" : "YouTube Channel"}
+                      </p>
+                      <a
+                        href={siteConfig.contact.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 block text-sky-400 hover:underline"
+                      >
+                        youtube.com/@BRIGHTTECHSECURITY
+                      </a>
                     </div>
                   </li>
                 ) : null}
@@ -128,7 +149,7 @@ export function ContactClient({ selectedService }: { selectedService: string }) 
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   {isBn ? "হোয়াটসঅ্যাপে মেসেজ করুন" : "Chat on WhatsApp"}
                 </a>
               </div>

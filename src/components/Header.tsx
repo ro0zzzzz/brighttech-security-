@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, Phone, MessageCircle, ChevronDown, Sun, Moon, Languages } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Sun, Moon, Languages } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { usePreferences } from "@/components/PreferencesProvider";
@@ -150,7 +151,7 @@ export function Header() {
               onClick={() => trackEvent("whatsapp_click", { placement: "header" })}
               className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-2 text-xs font-semibold text-slate-950 transition hover:bg-sky-400"
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <WhatsAppIcon className="h-3.5 w-3.5" />
               {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
             </a>
           </div>

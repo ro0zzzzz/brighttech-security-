@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, MessageCircle, Globe } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
+import { FacebookIcon, YouTubeIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { trackEvent } from "@/lib/analytics";
 import { usePreferences } from "@/components/PreferencesProvider";
@@ -113,12 +114,16 @@ export function Footer() {
                 {isBn ? "ঠিকানা ও যোগাযোগ" : "Location & Contact"}
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <li className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-400">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                   <span>{siteConfig.location.address}</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <li className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-400">
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                   <a
                     href={siteConfig.contact.phoneConfigured ? siteConfig.contact.phoneHref : "/contact"}
                     onClick={() => trackEvent("phone_click", { placement: "footer" })}
@@ -127,8 +132,10 @@ export function Footer() {
                     {siteConfig.contact.phoneDisplay}
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                <li className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                  </span>
                   <a
                     href={getWhatsAppUrl()}
                     target="_blank"
@@ -139,13 +146,17 @@ export function Footer() {
                     {isBn ? "হোয়াটসঅ্যাপ মেসেজ" : "WhatsApp Inquiry"}
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <li className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-300">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                   <span>{siteConfig.contact.email}</span>
                 </li>
                 {siteConfig.contact.facebookUrl ? (
-                  <li className="flex items-center gap-2.5">
-                    <Globe className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                  <li className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-400">
+                      <FacebookIcon className="h-3.5 w-3.5" />
+                    </span>
                     <a
                       href={siteConfig.contact.facebookUrl}
                       target="_blank"
@@ -157,8 +168,10 @@ export function Footer() {
                   </li>
                 ) : null}
                 {siteConfig.contact.youtubeUrl ? (
-                  <li className="flex items-center gap-2.5">
-                    <Globe className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                  <li className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-400">
+                      <YouTubeIcon className="h-3.5 w-3.5" />
+                    </span>
                     <a
                       href={siteConfig.contact.youtubeUrl}
                       target="_blank"
@@ -202,7 +215,7 @@ export function Footer() {
             onClick={() => trackEvent("whatsapp_click", { placement: "mobile_sticky_bar" })}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-semibold text-slate-950"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4" />
             {isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
           </a>
         </div>
