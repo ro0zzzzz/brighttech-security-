@@ -157,9 +157,9 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Services" }).click();
+    await page.getByRole("button", { name: "সেবাসমূহ" }).click();
     const dropdownVisible = await page
-      .getByRole("link", { name: "IP Camera Solutions" })
+      .getByRole("link", { name: "আইপি ক্যামেরা সল্যুশন" })
       .first()
       .isVisible();
     results.interactiveChecks.desktopServicesDropdown = dropdownVisible;
@@ -173,7 +173,7 @@ try {
     await page.goto(`${BASE_URL}/contact`, { waitUntil: "networkidle" });
 
     // Submit empty form -> expect alert
-    await page.getByRole("button", { name: /Submit Inquiry/i }).click();
+    await page.locator('form button[type="submit"]').click();
     const formAlert = page.locator('form [role="alert"]');
     const alertVisible = await formAlert.isVisible();
     const alertText = alertVisible ? await formAlert.textContent() : "";
@@ -183,7 +183,7 @@ try {
     await page.fill("#phone", "01700000000");
     await page.fill("#area", "Faridganj");
     await page.fill("#message", "Testing contact form validation and submission via Playwright.");
-    await page.getByRole("button", { name: /Submit Inquiry/i }).click();
+    await page.locator('form button[type="submit"]').click();
     const formStatus = page.locator('form [role="status"]');
     await formStatus.waitFor({ state: "visible", timeout: 5000 });
     const statusText = await formStatus.textContent();

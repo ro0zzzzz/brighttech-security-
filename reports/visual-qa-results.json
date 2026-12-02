@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T17:13:41.575Z",
+  "timestamp": "2026-12-02T01:48:17.483Z",
   "baseUrl": "http://127.0.0.1:3099",
   "routeChecks": [
     {
@@ -596,13 +596,15 @@
     "desktopServicesDropdown": true,
     "contactForm": {
       "invalidAlertShown": true,
-      "alertText": "Please enter your full name (অনুগ্রহ করে আপনার নাম লিখুন).",
+      "alertText": "অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।",
       "validStatusShown": true,
       "statusText": "আপনার অনুরোধ সফলভাবে গৃহীত হয়েছে। Bright Tech & Security-এর পক্ষ থেকে শীঘ্রই যোগাযোগ করা হবে।"
     },
     "langAndDayMode": {
       "defaultTheme": "light",
-      "switchedToBangla": true,
+      "defaultLang": "bn",
+      "defaultIsBangla": true,
+      "switchedToEnglish": true,
       "nightTheme": "dark",
       "nightModeAxeViolations": 0
     }

@@ -308,7 +308,7 @@ export function CameraWorkflow3D() {
                   className={`w-full rounded-xl border p-4 text-left transition ${
                     isActive
                       ? "border-sky-500 bg-[#0b1221] shadow-md"
-                      : "border-slate-800 bg-[#060a13] opacity-80 hover:border-slate-700 hover:opacity-100"
+                      : "border-slate-800 bg-[#060a13] hover:border-slate-700"
                   }`}
                 >
                   <div className="flex items-center justify-between">
