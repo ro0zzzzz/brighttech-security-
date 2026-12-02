@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
 import { siteConfig, getWhatsAppUrl } from "@/lib/site-config";
 import { CTABanner } from "@/components/CTABanner";
+import { CameraWorkflow3D } from "@/components/CameraWorkflow3D";
 import { usePreferences } from "@/components/PreferencesProvider";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 
@@ -213,6 +214,9 @@ export function HomeClient() {
           ))}
         </div>
       </section>
+
+      {/* Interactive 3D Installation & How-It-Works Animation */}
+      <CameraWorkflow3D />
 
       {/* Why Local Faridganj Support Matters */}
       <section className="border-y border-slate-800/80 bg-[#080d19] py-16 sm:py-20">

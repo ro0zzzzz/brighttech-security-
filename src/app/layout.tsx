@@ -81,7 +81,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${jakarta.variable} ${bangla.variable}`}>
+    <html lang="bn" data-theme="light" suppressHydrationWarning className={`${jakarta.variable} ${bangla.variable}`}>
       <body className="flex min-h-screen flex-col bg-[#f8fafc] text-slate-900 antialiased">
         <a
           href="#main-content"

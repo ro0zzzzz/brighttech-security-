@@ -197,15 +197,17 @@ try {
     await ctx.close();
   }
 
-  // Interactive Check 4: Language (EN/BN) & Day(default)/Night Mode + Night Mode Axe Check
+  // Interactive Check 4: Default Bangla + Day Mode, switch to EN & Night Mode + Axe Check
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
     const defaultTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-    await page.getByRole("button", { name: "বাংলায় দেখুন" }).click();
+    const defaultLang = await page.evaluate(() => document.documentElement.lang);
     const h1Bn = await page.locator("h1").textContent();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "home-day-bn.png") });
+    await page.getByRole("button", { name: "Switch to English" }).click();
+    const h1En = await page.locator("h1").textContent();
     await page.getByRole("button", { name: "Switch to Night Mode" }).click();
     const nightTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     const nightAxe = await new AxeBuilder({ page })
@@ -213,7 +215,9 @@ try {
       .analyze();
     results.interactiveChecks.langAndDayMode = {
       defaultTheme,
-      switchedToBangla: Boolean(h1Bn && /সিসিটিভি/.test(h1Bn)),
+      defaultLang,
+      defaultIsBangla: Boolean(h1Bn && /সিসিটিভি/.test(h1Bn)),
+      switchedToEnglish: Boolean(h1En && /Precision CCTV/.test(h1En)),
       nightTheme,
       nightModeAxeViolations: nightAxe.violations.length,
     };

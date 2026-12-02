@@ -24,15 +24,18 @@ const PreferencesContext = createContext<PreferencesContextValue>({
 });
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>("en");
+  const [lang, setLangState] = useState<Language>("bn");
   const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem("bts_lang");
-      if (savedLang === "bn" || savedLang === "en") {
+      localStorage.removeItem("bts_lang");
+      const savedLang = localStorage.getItem("bts_lang_mode");
+      if (savedLang === "en" || savedLang === "bn") {
         setLangState(savedLang);
         document.documentElement.lang = savedLang;
+      } else {
+        document.documentElement.lang = "bn";
       }
       localStorage.removeItem("bts_theme");
       const savedTheme = localStorage.getItem("bts_theme_mode");
@@ -51,7 +54,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setLangState(next);
     document.documentElement.lang = next;
     try {
-      localStorage.setItem("bts_lang", next);
+      localStorage.setItem("bts_lang_mode", next);
     } catch {
       // Ignore
     }
